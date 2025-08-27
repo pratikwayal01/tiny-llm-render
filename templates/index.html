@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tiny LLM on Render</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; }
+    h1 { color: #333; }
+    form { margin-bottom: 20px; }
+    textarea { width: 100%; height: 80px; }
+    button { padding: 10px 15px; margin-top: 10px; }
+    .chat-box { padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 5px; }
+    .user { color: #0055aa; }
+    .bot { color: #009933; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🤖 Tiny LLM (DistilGPT-2) running on Render</h1>
+
+  <form action="/chat" method="post">
+    <textarea name="prompt" placeholder="Type your message here..."></textarea><br>
+    <button type="submit">Send</button>
+  </form>
+
+  {% if prompt %}
+    <div class="chat-box">
+      <p class="user"><b>You:</b> {{ prompt }}</p>
+      <p class="bot"><b>Bot:</b> {{ response }}</p>
+    </div>
+  {% endif %}
+</body>
+</html>
